@@ -154,7 +154,7 @@ func RenderConfig(cfg core.Configuration, scanResult golang.ScanResult, generate
 		})
 	}
 
-	if cfg.GitHubWorkflow.IsSelfHostedRunner {
+	if cfg.GitHubWorkflow != nil && cfg.GitHubWorkflow.IsSelfHostedRunner {
 		renovateConfig.PackageRules = append(renovateConfig.PackageRules, core.PackageRule{
 			MatchPackageNames: []string{"actions/upload-artifact"},
 			AllowedVersions:   "v2",
