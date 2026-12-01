@@ -41,11 +41,7 @@ func baseJob(name string, cfg *core.GithubWorkflowConfiguration) job {
 	case 0:
 		// If no runsOn is specified, we use reasonable defaults
 		if cfg.IsSelfHostedRunner {
-			if cfg.IsSciRunner {
-				runsOn = core.SciRunsOn
-			} else {
-				runsOn = core.DefaultGitHubEnterpriseRunsOn
-			}
+			runsOn = core.DefaultGitHubEnterpriseRunsOn
 		} else {
 			runsOn = core.DefaultGitHubComRunsOn
 		}

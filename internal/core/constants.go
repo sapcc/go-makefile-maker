@@ -19,9 +19,6 @@ var DefaultGitHubEnterpriseRunsOn = map[string]string{
 	"group": "organization/Default",
 }
 
-// SciRunsOn selects SALT runners for the SCI organization.
-var SciRunsOn = []string{"sci"}
-
 // GetUploadArtifactAction works around GitHub not supporting their own stuff
 // https://github.com/actions/upload-artifact/issues/537
 // NOTE: When removing this, also remove the corresponding renovate rule
