@@ -4,6 +4,8 @@
 package ghworkflow
 
 import (
+	"fmt"
+
 	. "go.xyrillian.de/gg/option"
 
 	"github.com/sapcc/go-makefile-maker/internal/core"
@@ -67,6 +69,26 @@ func checksWorkflow(cfg core.Configuration) Option[workflow] {
 		j.addStep(jobStep{
 			Name: "REUSE Compliance Check",
 			Uses: core.ReuseAction,
+		})
+		j.addStep(jobStep{
+			Name: "Set remote HEAD",
+			Run: fmt.Sprintf(`# go-makefile-maker reads refs/remotes/origin/HEAD to detect the default
+# branch, which actions/checkout does not set in a shallow clone.
+git fetch --no-tags --depth=1 origin %q
+git remote set-head origin %q`, ghwCfg.Global.DefaultBranch, ghwCfg.Global.DefaultBranch),
+		})
+		j.addStep(jobStep{
+			Name: "Regenerate REUSE.toml",
+			Run:  "go run github.com/sapcc/go-makefile-maker@latest",
+		})
+		j.addStep(jobStep{
+			Name: "Check for REUSE.toml drift",
+			Run: `if ! git diff --exit-code REUSE.toml; then
+  echo ""
+  echo "REUSE.toml is out of sync!"
+  echo "Run 'go-makefile-maker' locally and commit the updated REUSE.toml."
+  exit 1
+fi`,
 		})
 	}
 
