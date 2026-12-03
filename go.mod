@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/sapcc/go-api-declarations v1.25.1
-	github.com/sapcc/go-bits v0.0.0-20261201101947-70761714338f
+	github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216
 	github.com/spf13/pflag v1.1.0
 	go.xyrillian.de/gg v1.21.0
 	go.yaml.in/yaml/v4 v4.0.0
