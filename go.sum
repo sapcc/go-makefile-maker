@@ -6,8 +6,8 @@ github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216 h1:VMx2+4S4isIW9vbfh
 github.com/sapcc/go-bits v0.0.0-20261203170234-1369d8cfc216/go.mod h1:iYFB1a1nZVLaEXp2L158ZOyf3x7shJnEmtlaDUoFRZQ=
 github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
 github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
-go.xyrillian.de/gg v1.21.0 h1:JKRC1D8y6EmPah/qtyva4feq5RH48XSymfUojEHBL3I=
-go.xyrillian.de/gg v1.21.0/go.mod h1:vtnzywY+fM0yVNdPZ1aunjhE/P0iBs7t/rB9rCo6hFE=
+go.xyrillian.de/gg v1.22.0 h1:PmGC4oL1g24hJhO7r5f9iVSiC+OsphmPvOdG0KG0qqo=
+go.xyrillian.de/gg v1.22.0/go.mod h1:vtnzywY+fM0yVNdPZ1aunjhE/P0iBs7t/rB9rCo6hFE=
 go.yaml.in/yaml/v4 v4.0.0 h1:/LG1pNO84Z4l603j/xMn69CcS5OYhMQ/f7l2LoQUGuw=
 go.yaml.in/yaml/v4 v4.0.0/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
 golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
