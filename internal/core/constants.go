@@ -6,7 +6,7 @@ package core
 import "github.com/sapcc/go-makefile-maker/internal/util"
 
 const (
-	DefaultAlpineImage         = "3.24"
+	DefaultAlpineImage         = "3.25"
 	DefaultGoVersion           = "1.27.4"
 	DefaultPostgresVersion     = "19"
 	DefaultLinkerdAwaitVersion = "0.3.3"
