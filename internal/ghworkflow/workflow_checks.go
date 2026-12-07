@@ -5,6 +5,7 @@ package ghworkflow
 
 import (
 	"fmt"
+	"strings"
 
 	. "go.xyrillian.de/gg/option"
 
@@ -50,13 +51,16 @@ func checksWorkflow(cfg core.Configuration) Option[workflow] {
 		})
 	}
 
-	j.addStep(jobStep{
-		Name: "Check for spelling errors",
-		Uses: core.TyposAction,
-		Env: map[string]string{
-			"CLICOLOR": "1",
-		},
-	})
+	// TODO: reenable in GitHub Enterprise once this action is allowed again
+	if !strings.HasPrefix(cfg.Metadata.URL, "https://github.wdf.sap.corp") {
+		j.addStep(jobStep{
+			Name: "Check for spelling errors",
+			Uses: core.TyposAction,
+			Env: map[string]string{
+				"CLICOLOR": "1",
+			},
+		})
+	}
 
 	if ghwCfg.License.IsEnabled() {
 		j.addStep(jobStep{

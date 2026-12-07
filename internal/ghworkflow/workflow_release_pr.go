@@ -4,6 +4,8 @@
 package ghworkflow
 
 import (
+	"strings"
+
 	. "go.xyrillian.de/gg/option"
 
 	"github.com/sapcc/go-makefile-maker/internal/core"
@@ -97,19 +99,29 @@ func releasePRWorkflow(cfg core.Configuration) Option[workflow] {
 			`fi`,
 		}),
 	})
-	j.addStep(jobStep{
-		Name: "Create or update pull request",
-		If:   hasChanges,
-		Uses: core.CreatePullRequestAction,
-		With: map[string]any{
-			"branch":         releasePRBranch,
-			"base":           ghwCfg.Global.DefaultBranch,
-			"commit-message": "chore: release v${{ steps.bump.outputs.version }}",
-			"title":          "chore: release v${{ steps.bump.outputs.version }}",
-			"body":           releasePRBody,
-			"labels":         "release",
-		},
-	})
+
+	// TODO: replace with `gh pr create` on GitHubs that do not allow the create-pull-request action
+	if strings.HasPrefix(cfg.Metadata.URL, "https://github.wdf.sap.corp") {
+		j.addStep(jobStep{
+			Name: "Create or update pull request",
+			If:   hasChanges,
+			Run:  `exit 1 # TODO in go-makefile-maker: replace with gh-pr-create`,
+		})
+	} else {
+		j.addStep(jobStep{
+			Name: "Create or update pull request",
+			If:   hasChanges,
+			Uses: core.CreatePullRequestAction,
+			With: map[string]any{
+				"branch":         releasePRBranch,
+				"base":           ghwCfg.Global.DefaultBranch,
+				"commit-message": "chore: release v${{ steps.bump.outputs.version }}",
+				"title":          "chore: release v${{ steps.bump.outputs.version }}",
+				"body":           releasePRBody,
+				"labels":         "release",
+			},
+		})
+	}
 
 	w.Jobs = map[string]job{"draft-release": j}
 
