@@ -4,6 +4,8 @@
 package ghworkflow
 
 import (
+	"strings"
+
 	. "go.xyrillian.de/gg/option"
 
 	"github.com/sapcc/go-makefile-maker/internal/core"
@@ -56,10 +58,13 @@ func releaseWorkflow(cfg core.Configuration) Option[workflow] {
 		// the PR merge commit so goreleaser sees the right ref.
 		j.Steps[0].With["ref"] = "${{ github.event_name == 'pull_request' && format('refs/tags/v{0}', needs.tag.outputs.version) || github.ref }}"
 	}
-	j.addStep(jobStep{
-		Name: "Install syft",
-		Uses: core.DownloadSyftAction,
-	})
+	// TODO: reenable once this action is approved for GHE
+	if !strings.HasPrefix(cfg.Metadata.URL, "https://github.wdf.sap.corp") {
+		j.addStep(jobStep{
+			Name: "Install syft",
+			Uses: core.DownloadSyftAction,
+		})
+	}
 	j.addStep(jobStep{
 		Name: "Generate release info",
 		Run: makeMultilineYAMLString([]string{
