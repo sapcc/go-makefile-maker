@@ -3,8 +3,8 @@ module github.com/sapcc/go-makefile-maker
 go 1.27
 
 require (
-	github.com/sapcc/go-api-declarations v1.25.1
-	github.com/sapcc/go-bits v0.0.0-20261210170130-49c6c2318063
+	github.com/sapcc/go-api-declarations v1.26.0
+	github.com/sapcc/go-bits v0.0.0-20261217094930-27aad442566d
 	github.com/spf13/pflag v1.1.0
 	go.xyrillian.de/gg v1.22.0
 	go.yaml.in/yaml/v4 v4.0.0
