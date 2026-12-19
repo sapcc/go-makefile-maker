@@ -355,7 +355,8 @@ func (l LicenseConfig) GetSPDX() string {
 
 // GoLicenseDetectorConfig appears in type LicenseConfig.
 type GoLicenseDetectorConfig struct {
-	Overrides []LicenseDetectorOverride `yaml:"overrides"`
+	Overrides           []LicenseDetectorOverride `yaml:"overrides"`
+	ImportedModulesOnly bool                      `yaml:"importedModulesOnly"`
 }
 
 // LicenseDetectorOverride represents entries as described in

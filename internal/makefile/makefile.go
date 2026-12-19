@@ -666,8 +666,8 @@ endif
 				prerequisites: []string{"install-go-licence-detector"},
 				recipe: []string{
 					`@printf "\e[1;36m>> go-licence-detector\e[0m\n"`,
-					fmt.Sprintf(`@go list -m -mod=readonly -json all | go-licence-detector -includeIndirect -rules %s -overrides %s`,
-						licenseRulesFile, scanOverridesFile),
+					fmt.Sprintf(`@%s | go-licence-detector -includeIndirect -rules %s -overrides %s`,
+						licenseCheckModuleList(cfg.License.GoLicenseDetector.ImportedModulesOnly), licenseRulesFile, scanOverridesFile),
 				},
 			})
 		}

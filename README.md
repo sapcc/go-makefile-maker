@@ -362,6 +362,7 @@ license:
   copyright: 'SAP SE or an SAP affiliate company'
   spdx: Apache-2.0
   goLicenseDetector:
+    importedModulesOnly: false
     overrides:
       - {"name": "pkg.example/foo/bar", "licenceType": "Apache-2.0"}
 ```
@@ -377,6 +378,12 @@ license:
 `spdx` is the SPDX short identifier of the license to be used in the license header.
 
 `goLicenseDetector.overrides` contains additional to [license-scan-overrides.jsonl.tmpl](./internal/makefile/license-scan-overrides.jsonl.tmpl) override entries as described in [`go-license-detector` documentation](https://github.com/elastic/go-licence-detector#adding-overrides).
+
+`goLicenseDetector.importedModulesOnly` restricts the dependency license check to modules that provide a package imported by the project's own packages or tests.
+By default, the check covers the whole module graph (`go list -m all`), which also contains modules that are only there because a dependency's own tests import them.
+Such modules are never compiled into anything the project builds, so with this option they are not checked.
+For example, `github.com/rclone/rclone` puts the LGPL-3.0 licensed `github.com/cloudsoda/sddl` into the module graph of every importer through its tests, even when no SMB code is used.
+Note that unlike the module graph, imported packages depend on build constraints, so they are resolved for the GOOS and GOARCH the check runs on.
 
 In SAP Cloud Infrastructure projects all checks are enabled by default and the copyright and SPDX identifier are prefilled accordingly.
 
