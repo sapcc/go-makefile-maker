@@ -293,6 +293,7 @@ type PackageRule struct {
 type RenovateConfig struct {
 	Enabled           bool           `yaml:"enabled"`
 	Assignees         []string       `yaml:"assignees"`
+	ForkProcessing    bool           `yaml:"forkProcessing"`
 	GoVersion         string         `yaml:"goVersion"`
 	PackageRules      []PackageRule  `yaml:"packageRules"`
 	CustomManagers    []any          `yaml:"customManagers"`

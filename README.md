@@ -429,6 +429,7 @@ renovate:
   assignees:
     - devnull
     - urandom
+  forkProcessing: false
   goVersion: 1.18
   packageRules:
     - matchPackageNames: []
@@ -454,6 +455,8 @@ Dependency updates have a default `minimumReleaseAge` of `3 days`. Override it f
 To assign people to the PRs created by renovate, add their GitHub handle to the `assignees` list.
 
 Optionally overwrite go version with `goVersion`, by default the Go version from `go.mod` file will be used.
+
+Set `forkProcessing: true` for repositories that are forks. This writes the config to `renovate.json` in the repository root with `forkProcessing: "enabled"`. Hosted Renovate reads this file before cloning the repository, so the config cannot live in `.github` in this case.
 
 Additionally, you can also define [`packageRules`](https://docs.renovatebot.com/configuration-options/#packagerules). Note that only the fields mentioned above are accepted when defining a `packageRule`. The following package rules are defined by default:
 

@@ -28,6 +28,7 @@ type config struct {
 	Extends                []string           `json:"extends"`
 	Assignees              []string           `json:"assignees,omitempty"`
 	CommitMessageAction    string             `json:"commitMessageAction,omitempty"`
+	ForkProcessing         string             `json:"forkProcessing,omitempty"`
 	IgnorePaths            []string           `json:"ignorePaths,omitempty"`
 	MinimumReleaseAge      string             `json:"minimumReleaseAge,omitempty"`
 	Constraints            *constraints       `json:"constraints,omitempty"`
@@ -92,6 +93,9 @@ func RenderConfig(cfg core.Configuration, scanResult golang.ScanResult, generate
 	if isGoMakefileMakerRepo {
 		// receive e.g. critical Go compiler updates immediately
 		renovateConfig.MinimumReleaseAge = ""
+	}
+	if cfg.Renovate.ForkProcessing {
+		renovateConfig.ForkProcessing = "enabled"
 	}
 
 	// Digest-only updates (e.g. pinned GitHub Actions) don't include a version bump,
@@ -202,14 +206,24 @@ func RenderConfig(cfg core.Configuration, scanResult golang.ScanResult, generate
 	encoder.SetEscapeHTML(false) // in order to preserve `<` in allowedVersions field
 	must.Succeed(encoder.Encode(renovateConfig))
 
-	must.Succeed(os.MkdirAll(".github", 0750))
-	must.Succeed(os.RemoveAll("renovate.json"))
-	must.Succeed(os.RemoveAll(".github/renovate.json"))
-	must.Succeed(util.WriteFile(".github/renovate.json5", buf.Bytes()))
+	outputFile := ".github/renovate.json5"
+	if cfg.Renovate.ForkProcessing {
+		// Hosted Renovate checks the repository root for renovate.json before
+		// cloning, so fork processing requires the config at this exact path.
+		outputFile = "renovate.json"
+		must.Succeed(os.RemoveAll(".github/renovate.json5"))
+		must.Succeed(os.RemoveAll(".github/renovate.json"))
+	} else {
+		must.Succeed(os.MkdirAll(".github", 0750))
+		must.Succeed(os.RemoveAll("renovate.json"))
+		must.Succeed(os.RemoveAll(".github/renovate.json"))
+	}
+
+	must.Succeed(util.WriteFile(outputFile, buf.Bytes()))
 
 	validator, err := exec.LookPath("renovate-config-validator")
 	if err != nil {
-		logg.Info("renovate-config-validator not found in PATH, skipping validation of generated renovate.json5 file")
+		logg.Info("renovate-config-validator not found in PATH, skipping validation of generated %s file", outputFile)
 	} else {
 		logg.Debug("-> running renovate-config-validator")
 		cmd := exec.Command(validator)
