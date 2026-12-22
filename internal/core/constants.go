@@ -70,7 +70,7 @@ const (
 	DockerQemuAction      = util.RawString("docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4")
 	DockerBuildPushAction = util.RawString("docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7")
 
-	CreatePullRequestAction = util.RawString("peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8")
+	CreatePullRequestAction = util.RawString("peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8")
 	DownloadSyftAction      = util.RawString("anchore/sbom-action/download-syft@e22c389904149dbc22b58101806040fa8d37a610 # v0")
 	GHCRCleanupAction       = util.RawString("dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1")
 	GoCoverageReportAction  = util.RawString("fgrosse/go-coverage-report@c4bf7e78d1379325814b4dd42d80e526082e788b # v1.5.0")
